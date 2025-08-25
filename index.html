@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EasySiteBuilder - Create Your Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: #ffde7b;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .page {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        h2 {
+            color: #6e8efb;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        h3 {
+            color: #6e8efb;
+            margin: 1.5rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        /* Template Slider */
+        .template-slider {
+            position: relative;
+            margin: 2rem 0;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 350px;
+        }
+        
+        .slider-container {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+        
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+            cursor: pointer;
+        }
+        
+        .slide-content {
+            background: rgba(0,0,0,0.6);
+            padding: 1rem;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+        
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background: #6e8efb;
+        }
+        
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .category-tab {
+            padding: 0.8rem 1.5rem;
+            background: #f0f0f0;
+            border-radius: 30px;
+            margin: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .category-tab.active {
+            background: #6e8efb;
+            color: white;
+        }
+        
+        /* Form Elements */
+        .form-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        /* Preview Section */
+        .website-preview {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 0;
+            margin-top: 2rem;
+            background: #f9f9f9;
+            overflow: hidden;
+        }
+        
+        .preview-header {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .preview-nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        .preview-nav li {
+            margin-left: 1.5rem;
+        }
+        
+        .preview-nav a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .preview-content {
+            padding: 2rem;
+            min-height: 300px;
+        }
+        
+        .preview-footer {
+            background: #333;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .content-blocks {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .content-block {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-img {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .content-text {
+            padding: 1rem;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(110, 142, 251, 0.4);
+        }
+        
+        .btn-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        .publish-options {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            text-align: center;
+            display: none;
+        }
+        
+        /* Search Bar */
+        .search-bar {
+            display: flex;
+            margin: 1rem 0;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .search-bar button {
+            background: #6e8efb;
+            color: white;
+            border: none;
+            padding: 0 1rem;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        /* Menu Bar */
+        .menu-bar {
+            background: #f0f0f0;
+            padding: 0.5rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+        
+        .menu-bar ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+        
+        .menu-bar li {
+            margin: 0 1rem;
+        }
+        
+        .menu-bar a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            .preview-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .preview-nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            .content-blocks {
+                grid-template-columns: 1fr;
+            }
+            
+            .publish-options {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .publish-options .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-paint-brush"></i>
+                <span>EasySiteBuilder</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Templates</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Template Selection Page -->
+        <div class="page active" id="template-selection">
+            <h2>Choose a Template</h2>
+            <p style="text-align: center; margin-bottom: 1.5rem;">Select a template category and browse through our professionally designed templates</p>
+            
+            <div class="category-tabs">
+                <div class="category-tab active" data-category="all">All Templates</div>
+                <div class="category-tab" data-category="business">Business</div>
+                <div class="category-tab" data-category="ecommerce">E-Commerce</div>
+                <div class="category-tab" data-category="blog">Blog</div>
+                <div class="category-tab" data-category="portfolio">Portfolio</div>
+                <div class="category-tab" data-category="sports">Sports</div>
+            </div>
+            
+            <div class="template-slider">
+                <div class="slider-container">
+                    <!-- Business Templates -->
+                    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')" data-template="business">
+                        <div class="slide-content">
+                            <h3>Corporate Business</h3>
+                            <p>Professional design for corporate websites with clean layout and modern aesthetics</p>
+                        </div>
+                    </div>
+                    
+                    <!-- E-commerce Templates -->
+                    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1563014959-7aaa83350992?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')" data-template="ecommerce">
+                        <div class="slide-content">
+                            <h3>E-Commerce Pro</h3>
+                            <p>Perfect for online stores with product showcases and shopping cart functionality</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Blog Templates -->
+                    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')" data-template="blog">
+                        <div class="slide-content">
+                            <h3>Modern Blog</h3>
+                            <p>Clean and readable design perfect for content creators and bloggers</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Portfolio Templates -->
+                    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')" data-template="portfolio">
+                        <div class="slide-content">
+                            <h3>Creative Portfolio</h3>
+                            <p>Showcase your work in style with this visually appealing portfolio template</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Sports Templates -->
+                    <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80')" data-template="sports">
+                        <div class="slide-content">
+                            <h3>Sports Energy</h3>
+                            <p>Dynamic design for sports teams, fitness centers, and athletic organizations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="slider-nav">
+                <div class="slider-dot active"></div>
+                <div class="slider-dot"></div>
+                <div class="slider-dot"></div>
+                <div class="slider-dot"></div>
+                <div class="slider-dot"></div>
+            </div>
+            
+            <div class="btn-container">
+                <button class="btn" id="next-to-builder">Select & Customize Template</button>
+            </div>
+        </div>
+        
+        <!-- Website Builder Page -->
+        <div class="page" id="website-builder">
+            <h2>Customize Your Website</h2>
+            <p style="text-align: center; margin-bottom: 1.5rem;">Customize each section of your website according to your needs</p>
+            
+            <div class="form-section">
+                <h3>Header Customization</h3>
+                
+                <div class="form-group">
+                    <label for="site-title">Website Title</label>
+                    <input type="text" id="site-title" placeholder="Enter your website title" value="Your Website Name">
+                </div>
+                
+                <div class="form-group">
+                    <label>Header Features</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="header-search" checked>
+                        <label for="header-search">Include Search Bar</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="header-social" checked>
+                        <label for="header-social">Include Social Media Icons</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="header-menu" checked>
+                        <label for="header-menu">Include Menu Bar</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="header-style">Header Style</label>
+                    <select id="header-style">
+                        <option value="standard">Standard</option>
+                        <option value="transparent">Transparent</option>
+                        <option value="fixed">Fixed Navigation</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h3>Body Content</h3>
+                
+                <div class="form-group">
+                    <label for="content-layout">Content Layout</label>
+                    <select id="content-layout">
+                        <option value="grid">Grid Layout</option>
+                        <option value="list">List Layout</option>
+                        <option value="magazine">Magazine Style</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="primary-color">Primary Color Scheme</label>
+                    <input type="color" id="primary-color" value="#6e8efb">
+                </div>
+                
+                <div class="form-group">
+                    <label>Content Elements</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="featured-img" checked>
+                        <label for="featured-img">Featured Image Slider</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="testimonials" checked>
+                        <label for="testimonials">Testimonials Section</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cta-section" checked>
+                        <label for="cta-section">Call-to-Action Section</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <h3>Footer Customization</h3>
+                
+                <div class="form-group">
+                    <label for="footer-style">Footer Style</label>
+                    <select id="footer-style">
+                        <option value="simple">Simple Footer</option>
+                        <option value="columns">Multi-Column Footer</option>
+                        <option value="detailed">Detailed Footer with Map</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="footer-content">Footer Content</label>
+                    <textarea id="footer-content" rows="3" placeholder="Copyright information, links, etc.">© 2023 Your Website. All rights reserved.</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Footer Elements</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="footer-newsletter" checked>
+                        <label for="footer-newsletter">Newsletter Signup</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="footer-social" checked>
+                        <label for="footer-social">Social Media Links</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="footer-contact" checked>
+                        <label for="footer-contact">Contact Information</label>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Website Preview</h3>
+            <div class="website-preview">
+                <div class="preview-header">
+                    <div class="preview-logo">
+                        <h2 id="preview-title">Your Website Name</h2>
+                    </div>
+                    <nav class="preview-nav">
+                        <ul>
+                            <li><a href="#">Home</a></li>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Services</a></li>
+                            <li><a href="#">Portfolio</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                
+                <!-- Search Bar (initially hidden) -->
+                <div class="search-bar" id="preview-search" style="display: none;">
+                    <input type="text" placeholder="Search...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                
+                <!-- Menu Bar (initially hidden) -->
+                <div class="menu-bar" id="preview-menu" style="display: none;">
+                    <ul>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Deals</a></li>
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Brands</a></li>
+                    </ul>
+                </div>
+                
+                <div class="preview-content">
+                    <h3>Welcome to Our Website</h3>
+                    <p>This is a preview of how your website will look. Add more content and customize the design using the options above.</p>
+                    
+                    <div class="content-blocks">
+                        <div class="content-block">
+                            <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                            <div class="content-text">
+                                <h4>Professional Design</h4>
+                                <p>Clean and modern design that works on all devices.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="content-block">
+                            <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1563014959-7aaa83350992?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                            <div class="content-text">
+                                <h4>Easy Customization</h4>
+                                <p>Change colors, layouts, and content with ease.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="content-block">
+                            <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                            <div class="content-text">
+                                <h4>Fully Responsive</h4>
+                                <p>Looks great on desktop, tablet, and mobile devices.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="preview-footer">
+                    <p id="preview-footer-content">© 2023 Your Website. All rights reserved.</p>
+                </div>
+            </div>
+            
+            <div class="publish-options">
+                <button class="btn" id="back-to-templates">Back to Templates</button>
+                <button class="btn" id="publish-website">Publish Website</button>
+            </div>
+            
+            <div class="success-message" id="publish-success">
+                <i class="fas fa-check-circle"></i> Your website has been published successfully!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const templatePage = document.getElementById('template-selection');
+            const builderPage = document.getElementById('website-builder');
+            const nextButton = document.getElementById('next-to-builder');
+            const backButton = document.getElementById('back-to-templates');
+            const publishButton = document.getElementById('publish-website');
+            const successMessage = document.getElementById('publish-success');
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const sliderContainer = document.querySelector('.slider-container');
+            const dots = document.querySelectorAll('.slider-dot');
+            const slides = document.querySelectorAll('.slide');
+            
+            // Slider functionality
+            let currentSlide = 0;
+            const slideCount = slides.length;
+            let selectedTemplate = "business";
+            
+            function updateSlider() {
+                sliderContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+                
+                // Update dots
+                dots.forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+                
+                // Update selected template
+                selectedTemplate = slides[currentSlide].getAttribute('data-template');
+            }
+            
+            // Auto slide
+            let slideInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % slideCount;
+                updateSlider();
+            }, 5000);
+            
+            // Click on dots
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    clearInterval(slideInterval);
+                    currentSlide = index;
+                    updateSlider();
+                    
+                    // Restart auto slide
+                    slideInterval = setInterval(() => {
+                        currentSlide = (currentSlide + 1) % slideCount;
+                        updateSlider();
+                    }, 5000);
+                });
+            });
+            
+            // Click on slides
+            slides.forEach((slide, index) => {
+                slide.addEventListener('click', () => {
+                    clearInterval(slideInterval);
+                    currentSlide = index;
+                    updateSlider();
+                    
+                    // Restart auto slide
+                    slideInterval = setInterval(() => {
+                        currentSlide = (currentSlide + 1) % slideCount;
+                        updateSlider();
+                    }, 5000);
+                });
+            });
+            
+            // Category tabs
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    
+                    // Update active tab
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Filter templates
+                    let targetSlide = 0;
+                    if (category !== "all") {
+                        for (let i = 0; i < slides.length; i++) {
+                            if (slides[i].getAttribute('data-template') === category) {
+                                targetSlide = i;
+                                break;
+                            }
+                        }
+                    }
+                    
+                    clearInterval(slideInterval);
+                    currentSlide = targetSlide;
+                    updateSlider();
+                    
+                    // Restart auto slide
+                    slideInterval = setInterval(() => {
+                        currentSlide = (currentSlide + 1) % slideCount;
+                        updateSlider();
+                    }, 5000);
+                });
+            });
+            
+            // Navigation between pages
+            nextButton.addEventListener('click', function() {
+                templatePage.classList.remove('active');
+                builderPage.classList.add('active');
+                
+                // Update preview based on selected template
+                updatePreviewBasedOnTemplate();
+            });
+            
+            backButton.addEventListener('click', function() {
+                builderPage.classList.remove('active');
+                templatePage.classList.add('active');
+            });
+            
+            // Live preview updates
+            const siteTitle = document.getElementById('site-title');
+            const primaryColor = document.getElementById('primary-color');
+            const footerContent = document.getElementById('footer-content');
+            const previewTitle = document.getElementById('preview-title');
+            const previewFooter = document.getElementById('preview-footer-content');
+            const headerStyle = document.getElementById('header-style');
+            const footerStyle = document.getElementById('footer-style');
+            const previewHeader = document.querySelector('.preview-header');
+            const headerSearch = document.getElementById('header-search');
+            const headerMenu = document.getElementById('header-menu');
+            const previewSearch = document.getElementById('preview-search');
+            const previewMenu = document.getElementById('preview-menu');
+            
+            siteTitle.addEventListener('input', function() {
+                previewTitle.textContent = this.value;
+            });
+            
+            primaryColor.addEventListener('input', function() {
+                document.documentElement.style.setProperty('--primary-color', this.value);
+                previewHeader.style.background = `linear-gradient(135deg, ${this.value}, #a777e3)`;
+            });
+            
+            footerContent.addEventListener('input', function() {
+                previewFooter.textContent = this.value;
+            });
+            
+            headerStyle.addEventListener('change', function() {
+                if (this.value === 'transparent') {
+                    previewHeader.style.background = 'rgba(110, 142, 251, 0.8)';
+                } else if (this.value === 'fixed') {
+                    previewHeader.style.position = 'sticky';
+                    previewHeader.style.top = '0';
+                    previewHeader.style.background = `linear-gradient(135deg, ${primaryColor.value}, #a777e3)`;
+                } else {
+                    previewHeader.style.background = `linear-gradient(135deg, ${primaryColor.value}, #a777e3)`;
+                    previewHeader.style.position = 'relative';
+                }
+            });
+            
+            footerStyle.addEventListener('change', function() {
+                if (this.value === 'simple') {
+                    previewFooter.style.textAlign = 'center';
+                    previewFooter.style.padding = '1rem';
+                } else if (this.value === 'columns') {
+                    previewFooter.style.textAlign = 'left';
+                    previewFooter.style.padding = '2rem';
+                } else {
+                    previewFooter.style.textAlign = 'center';
+                    previewFooter.style.padding = '1.5rem';
+                }
+            });
+            
+            headerSearch.addEventListener('change', function() {
+                previewSearch.style.display = this.checked ? 'flex' : 'none';
+            });
+            
+            headerMenu.addEventListener('change', function() {
+                previewMenu.style.display = this.checked ? 'block' : 'none';
+            });
+            
+            // Update preview based on selected template
+            function updatePreviewBasedOnTemplate() {
+                const previewContent = document.querySelector('.preview-content');
+                
+                // Clear existing content
+                previewContent.innerHTML = '';
+                
+                // Add content based on template type
+                switch(selectedTemplate) {
+                    case 'business':
+                        previewContent.innerHTML = `
+                            <h3>Welcome to Our Business</h3>
+                            <p>We provide professional services with a focus on quality and customer satisfaction.</p>
+                            <div class="content-blocks">
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>Our Services</h4>
+                                        <p>Discover our wide range of professional services.</p>
+                                    </div>
+                                </div>
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1568992687947-868a62a9f521?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>About Us</h4>
+                                        <p>Learn about our company history and values.</p>
+                                    </div>
+                                </div>
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>Contact Us</h4>
+                                        <p>Get in touch with our team for more information.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                    case 'ecommerce':
+                        previewContent.innerHTML = `
+                            <h3>Welcome to Our Store</h3>
+                            <p>Discover amazing products at great prices with fast shipping.</p>
+                            <div class="content-blocks">
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>Headphones</h4>
+                                        <p>High-quality audio products for music lovers.</p>
+                                        <p><strong>$99.99</strong></p>
+                                    </div>
+                                </div>
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>Smart Watch</h4>
+                                        <p>Stay connected with our latest smart watch.</p>
+                                        <p><strong>$199.99</strong></p>
+                                    </div>
+                                </div>
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>Wireless Speaker</h4>
+                                        <p>Portable speaker with amazing sound quality.</p>
+                                        <p><strong>$79.99</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                    case 'blog':
+                        previewContent.innerHTML = `
+                            <h3>Latest Blog Posts</h3>
+                            <p>Stay updated with our latest articles and news.</p>
+                            <div class="content-blocks">
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>10 Web Design Trends for 2023</h4>
+                                        <p>Discover the latest trends in web design that will dominate this year.</p>
+                                        <p><em>Published: April 15, 2023</em></p>
+                                    </div>
+                                </div>
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1542435503-956c469947f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>How to Improve Your SEO Ranking</h4>
+                                        <p>Practical tips to boost your website's visibility in search engines.</p>
+                                        <p><em>Published: April 10, 2023</em></p>
+                                    </div>
+                                </div>
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1581276879432-15e50529f34b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>Introduction to React Hooks</h4>
+                                        <p>A beginner's guide to using React Hooks in your applications.</p>
+                                        <p><em>Published: April 5, 2023</em></p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                    case 'portfolio':
+                        previewContent.innerHTML = `
+                            <h3>Our Creative Work</h3>
+                            <p>Explore our portfolio of projects and creative works.</p>
+                            <div class="content-blocks">
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>Brand Identity Design</h4>
+                                        <p>Complete brand identity package for a tech startup.</p>
+                                        <p><strong>Client: TechInnovate Inc.</strong></p>
+                                    </div>
+                                </div>
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>Website Redesign</h4>
+                                        <p>Complete website redesign for a fashion retailer.</p>
+                                        <p><strong>Client: FashionForward</strong></p>
+                                    </div>
+                                </div>
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1545235617-9465d2a55698?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>Mobile App UI/UX</h4>
+                                        <p>User interface design for a fitness tracking application.</p>
+                                        <p><strong>Client: FitLife</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                    case 'sports':
+                        previewContent.innerHTML = `
+                            <h3>Sports News & Updates</h3>
+                            <p>Get the latest news, scores, and updates from the world of sports.</p>
+                            <div class="content-blocks">
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>Championship Finals This Weekend</h4>
+                                        <p>Don't miss the exciting finals match this Saturday at the City Stadium.</p>
+                                        <p><em>Posted: April 18, 2023</em></p>
+                                    </div>
+                                </div>
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>New Player Signing Announcement</h4>
+                                        <p>Team announces the signing of a promising young talent for the next season.</p>
+                                        <p><em>Posted: April 16, 2023</em></p>
+                                    </div>
+                                </div>
+                                <div class="content-block">
+                                    <div class="content-img" style="background-image: url('https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80')"></div>
+                                    <div class="content-text">
+                                        <h4>Upcoming Tournament Schedule</h4>
+                                        <p>Check out the full schedule for the upcoming regional tournament.</p>
+                                        <p><em>Posted: April 14, 2023</em></p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        break;
+                }
+            }
+            
+            // Publish website
+            publishButton.addEventListener('click', function() {
+                // Show success message
+                successMessage.style.display = 'block';
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            });
+            
+            // Initialize preview header color
+            document.documentElement.style.setProperty('--primary-color', primaryColor.value);
+            previewHeader.style.background = `linear-gradient(135deg, ${primaryColor.value}, #a777e3)`;
+        });
+    </script>
+</body>
+</html>
